@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Nutrition Scanner — Demo</title>
+  <meta name="description" content="Upload a meal photo — AI nutrition scanner demo.">
+  <link rel="stylesheet" href="style.css">
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <!-- Font (Inter) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">NF</div>
+        <div class="brand-text">
+          <h1>Nutrition Finder</h1>
+          <p class="tag">AI food scanner — upload a photo to get calories & macros</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#" id="howBtn">How it works</a>
+        <a href="#" id="faqBtn">FAQ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="left">
+        <div class="card upload-card" id="uploadCard" aria-label="Upload area">
+          <div class="drop-zone" id="dropZone" tabindex="0">
+            <div class="upload-illustration" aria-hidden="true"></div>
+            <h2>Drag & drop your meal photo</h2>
+            <p>or click to browse — no signup required</p>
+            <button class="btn primary" id="browseBtn">Browse image</button>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+          </div>
+
+          <div class="preview" id="preview" aria-hidden="true">
+            <button class="btn close" id="removeBtn" title="Remove image">×</button>
+            <img id="previewImg" alt="Uploaded preview" />
+            <div class="preview-meta" id="previewMeta"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" id="resetBtn">Reset</button>
+            <button class="btn analyze" id="analyzeBtn">
+              <span id="analyzeText">Analyze Food</span>
+              <span class="loader" id="actionLoader" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="hint">Tip: Clear lighting and a single plate give better results.</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card results-card" id="resultsCard" aria-live="polite">
+          <div class="results-header">
+            <h3>Results</h3>
+            <div class="results-sub">No analysis yet</div>
+          </div>
+
+          <div id="resultsBody" class="results-body">
+            <div class="placeholder">
+              <div class="plate-graphic" aria-hidden="true"></div>
+              <p>Upload a photo and click Analyze — results will appear here.</p>
+            </div>
+          </div>
+
+          <div class="results-footer">
+            <button class="btn small" id="downloadPdf" disabled>Download Report (PDF)</button>
+            <button class="btn small ghost" id="checkAnother">Check another</button>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <h4>Why this helps</h4>
+          <p>Quickly estimate calories & macros from meal photos. Use as a tracker, learning tool, or demo for your AI model.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built by thiru and team • Replace with your brand • No copyrighted code</small>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
